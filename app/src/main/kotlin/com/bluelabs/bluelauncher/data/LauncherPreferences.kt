@@ -54,6 +54,9 @@ class LauncherPreferences(context: Context) {
     var showAppLabels: Boolean
         get() = store.getBoolean(KEY_SHOW_LABELS, true)
         set(value) = store.edit().putBoolean(KEY_SHOW_LABELS, value).apply()
+    var hideSystemApps: Boolean
+        get() = store.getBoolean(KEY_HIDE_SYSTEM_APPS, true)
+        set(value) = store.edit().putBoolean(KEY_HIDE_SYSTEM_APPS, value).apply()
 
     fun isFavorite(packageName: String) = packageName in favorites
 
@@ -88,7 +91,7 @@ class LauncherPreferences(context: Context) {
         store.edit()
             .remove(KEY_SHOW_FAVORITES).remove(KEY_SHOW_RECENT).remove(KEY_SHOW_CLOCK)
             .remove(KEY_SHOW_DATE).remove(KEY_CLOCK_24).remove(KEY_APP_ORDER)
-            .remove(KEY_ICON_SIZE).remove(KEY_SHOW_LABELS).apply()
+            .remove(KEY_ICON_SIZE).remove(KEY_SHOW_LABELS).remove(KEY_HIDE_SYSTEM_APPS).apply()
     }
 
     companion object {
@@ -163,5 +166,6 @@ class LauncherPreferences(context: Context) {
         private const val KEY_WALLPAPER_IMAGE = "wallpaper_image"
         private const val KEY_ICON_SIZE = "icon_size"
         private const val KEY_SHOW_LABELS = "show_app_labels"
+        private const val KEY_HIDE_SYSTEM_APPS = "hide_system_apps"
     }
 }

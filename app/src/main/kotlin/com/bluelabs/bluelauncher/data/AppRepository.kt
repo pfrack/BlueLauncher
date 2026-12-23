@@ -2,6 +2,7 @@ package com.bluelabs.bluelauncher.data
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 
@@ -10,7 +11,7 @@ class AppRepository(context: Context) {
     private val appContext = context.applicationContext
     private val packageManager = appContext.packageManager
 
-    fun loadInstalledApps(): List<LauncherApp> {
+    fun loadInstalledApps(hideSystemApps: Boolean = false): List<LauncherApp> {
         val byPackage = LinkedHashMap<String, LauncherApp>()
         listOf(Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER).forEach { category ->
             val intent = Intent(Intent.ACTION_MAIN).addCategory(category)
@@ -18,6 +19,7 @@ class AppRepository(context: Context) {
                 val activityInfo = info.activityInfo ?: return@activityLoop
                 val packageName = activityInfo.packageName
                 if (packageName == appContext.packageName || packageName in byPackage) return@activityLoop
+                if (hideSystemApps && activityInfo.applicationInfo.isPreinstalledSystemApp) return@activityLoop
                 runCatching {
                     LauncherApp(
                         packageName = packageName,
@@ -47,4 +49,13 @@ class AppRepository(context: Context) {
         @Suppress("DEPRECATION")
         packageManager.queryIntentActivities(intent, 0)
     }
+
+    /**
+     * True for apps that shipped with the firmware and were never updated from a store.
+     * A preinstalled app that received an update (FLAG_UPDATED_SYSTEM_APP) counts as a
+     * user app - Netflix & co. are often preinstalled but updated, and users expect them.
+     */
+    private val ApplicationInfo.isPreinstalledSystemApp: Boolean
+        get() = (flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
+            (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
 }

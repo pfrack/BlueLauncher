@@ -54,7 +54,8 @@ class LauncherViewModel(
         dirtyApps = false
         val isFirstLoad = !hasLoadedOnce
         backgroundExecutor.execute {
-            val result = runCatching { repository.loadInstalledApps() }.getOrDefault(emptyList())
+            val result = runCatching { repository.loadInstalledApps(hideSystemApps = preferences.hideSystemApps) }
+                .getOrDefault(emptyList())
             installedApps = result
             val model = filterEngine.compute(
                 installedApps = installedApps,
@@ -137,6 +138,11 @@ class LauncherViewModel(
         preferences.showClock = showClock
         preferences.showDate = showDate
         preferences.clock24Hour = clock24
+    }
+
+    fun updateHideSystemApps(hide: Boolean) {
+        preferences.hideSystemApps = hide
+        loadApps()
     }
 
     fun resetLayout() {

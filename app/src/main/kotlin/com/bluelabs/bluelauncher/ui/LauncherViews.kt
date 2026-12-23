@@ -345,6 +345,7 @@ class LauncherViews(
         onReset: () -> Unit,
         onChooseImage: () -> Unit,
         onAbout: () -> Unit,
+        onSystemAppsToggle: () -> Unit,
     ) {
         SettingsDialog.show(
             context = context,
@@ -355,6 +356,7 @@ class LauncherViews(
             onClockSettings = onClockSettings,
             onAppLabelsToggle = { renderContent(animate = false) },
             onIconSizeChange = { renderContent(animate = false) },
+            onSystemAppsToggle = onSystemAppsToggle,
             onReset = onReset,
             onChooseImage = onChooseImage,
             onAbout = onAbout,
