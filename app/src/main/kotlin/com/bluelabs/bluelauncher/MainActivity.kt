@@ -204,6 +204,9 @@ class MainActivity : ComponentActivity(), LauncherViews.Callbacks {
             },
             onChooseImage = { wallpaperPicker.launch(arrayOf("image/*")) },
             onAbout = { launcherViews.showAbout() },
+            onSystemAppsToggle = {
+                viewModel.updateHideSystemApps(!viewModel.preferences.hideSystemApps)
+            },
         )
     }
 

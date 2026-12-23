@@ -26,6 +26,7 @@ internal object SettingsDialog {
         onClockSettings: (Boolean, Boolean, Boolean) -> Unit,
         onAppLabelsToggle: () -> Unit,
         onIconSizeChange: () -> Unit,
+        onSystemAppsToggle: () -> Unit,
         onReset: () -> Unit,
         onChooseImage: () -> Unit,
         onAbout: () -> Unit,
@@ -114,6 +115,11 @@ internal object SettingsDialog {
                 context.getString(R.string.clock_24_hour),
                 { preferences.clock24Hour },
                 { onClockSettings(preferences.showClock, preferences.showDate, !preferences.clock24Hour) },
+            ),
+            Triple(
+                context.getString(R.string.show_system_apps),
+                { !preferences.hideSystemApps },
+                { onSystemAppsToggle() },
             ),
             Triple(
                 context.getString(R.string.app_labels),

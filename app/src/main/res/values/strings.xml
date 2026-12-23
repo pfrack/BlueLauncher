@@ -38,6 +38,7 @@
     <string name="show_date">Show date</string>
     <string name="clock_24_hour">24-hour time</string>
     <string name="app_labels">App labels</string>
+    <string name="show_system_apps">System apps</string>
     <string name="app_cards_compact">Compact app cards</string>
     <string name="app_cards_comfortable">Comfortable app cards</string>
     <string name="app_cards_large">Large app cards</string>
